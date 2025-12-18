@@ -1,0 +1,314 @@
+{
+  "testDataSamples": {
+    "authentication": {
+      "otpSend": {
+        "valid": {
+          "newUser": { "email": "newuser@test.com" },
+          "existingUser": { "email": "existing@test.com" },
+          "adminUser": { "email": "admin@abundance.com" }
+        },
+        "invalid": {
+          "invalidFormat": { "email": "invalid-email" },
+          "empty": { "email": "" },
+          "null": { "email": null },
+          "missingField": {},
+          "sqlInjection": { "email": "'; DROP TABLE users;--@test.com" },
+          "xssAttempt": { "email": "<script>alert(1)</script>@test.com" },
+          "tooLong": { "email": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@test.com" }
+        },
+        "edgeCases": {
+          "uppercase": { "email": "USER@TEST.COM" },
+          "whitespace": { "email": " user@test.com " },
+          "specialChars": { "email": "user+tag@test.com" }
+        }
+      },
+      "otpVerify": {
+        "valid": {
+          "newUser": { "email": "newuser@test.com", "code": "123456" },
+          "existingUser": { "email": "existing@test.com", "code": "654321" }
+        },
+        "invalid": {
+          "wrongCode": { "email": "user@test.com", "code": "000000" },
+          "emptyCode": { "email": "user@test.com", "code": "" },
+          "missingEmail": { "code": "123456" },
+          "missingCode": { "email": "user@test.com" },
+          "shortCode": { "email": "user@test.com", "code": "123" },
+          "alphabeticCode": { "email": "user@test.com", "code": "abcdef" }
+        }
+      },
+      "googleOAuth": {
+        "valid": {
+          "newUser": { "idToken": "valid_google_id_token_for_new_user" },
+          "existingUser": { "idToken": "valid_google_id_token_for_existing_user" }
+        },
+        "invalid": {
+          "invalidToken": { "idToken": "invalid_token_12345" },
+          "expiredToken": { "idToken": "expired_google_token" },
+          "missingToken": {},
+          "emptyToken": { "idToken": "" },
+          "nullToken": { "idToken": null },
+          "malformedToken": { "idToken": "not.a.jwt.token" }
+        }
+      }
+    },
+    "userProfile": {
+      "update": {
+        "valid": {
+          "nameOnly": { "name": "John Doe" },
+          "cityOnly": { "city": "Mumbai" },
+          "interestsOnly": { "interests": ["meditation", "yoga", "astrology"] },
+          "quizOnly": { "quizResponses": { "q1": "a", "q2": "b", "q3": "c" } },
+          "allFields": {
+            "name": "Jane Smith",
+            "city": "Delhi",
+            "interests": ["tarot", "sound-healing", "spirituality"],
+            "quizResponses": { "q1": "c", "q2": "a", "q3": "b" }
+          }
+        },
+        "invalid": {
+          "emptyBody": {},
+          "emptyName": { "name": "" },
+          "longName": { "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
+          "invalidField": { "invalidField": "value" }
+        },
+        "edgeCases": {
+          "emptyInterests": { "interests": [] },
+          "duplicateInterests": { "interests": ["yoga", "yoga", "meditation"] },
+          "nullName": { "name": null },
+          "specialChars": { "name": "José María O'Brien" },
+          "emoji": { "name": "John 🧘‍♂️ Doe" },
+          "sqlInjection": { "name": "'; DROP TABLE users;--" }
+        }
+      }
+    },
+    "experiences": {
+      "listFilters": {
+        "byCity": "?city=Mumbai",
+        "byCityCaseInsensitive": "?city=mumbai",
+        "byCategory": "?category=Meditation",
+        "bySingleInterest": "?interests=yoga",
+        "byMultipleInterests": "?interests=yoga,meditation,astrology",
+        "bySearch": "?search=morning",
+        "featuredOnly": "?featured=true",
+        "pagination": "?page=1&limit=10",
+        "combined": "?city=Mumbai&featured=true&search=yoga&page=1&limit=20"
+      },
+      "adminCreate": {
+        "minimal": {
+          "title": "Morning Yoga Session",
+          "city": "Mumbai",
+          "category": "Retreat"
+        },
+        "full": {
+          "title": "Weekend Meditation Retreat",
+          "description": "A peaceful 3-day retreat focusing on mindfulness and inner peace. Join us in the serene hills of Rishikesh for an unforgettable experience.",
+          "city": "Rishikesh",
+          "category": "Meditation",
+          "price": 15000,
+          "imageUrl": "https://example.com/images/retreat.jpg",
+          "hostName": "Guru Ananda",
+          "startDate": "2024-04-01T09:00:00Z",
+          "endDate": "2024-04-03T18:00:00Z",
+          "featured": true,
+          "interests": ["meditation", "yoga", "spirituality", "wellness"]
+        },
+        "invalid": {
+          "missingTitle": { "city": "Mumbai", "category": "Retreat" },
+          "missingCity": { "title": "Test Event", "category": "Retreat" },
+          "missingCategory": { "title": "Test Event", "city": "Mumbai" },
+          "invalidCategory": { "title": "Test", "city": "Mumbai", "category": "InvalidCategory" },
+          "negativePrice": { "title": "Test", "city": "Mumbai", "category": "Retreat", "price": -100 },
+          "invalidDateFormat": { "title": "Test", "city": "Mumbai", "category": "Retreat", "startDate": "invalid-date" },
+          "endBeforeStart": { "title": "Test", "city": "Mumbai", "category": "Retreat", "startDate": "2024-03-10", "endDate": "2024-03-05" },
+          "emptyTitle": { "title": "", "city": "Mumbai", "category": "Retreat" },
+          "xssInTitle": { "title": "<script>alert('xss')</script>", "city": "Mumbai", "category": "Retreat" }
+        },
+        "edgeCases": {
+          "freeEvent": { "title": "Free Community Yoga", "city": "Mumbai", "category": "Retreat", "price": 0 },
+          "longTitle": { "title": "This is a very long title that might exceed the maximum character limit for experience titles in the system which could cause validation errors or truncation", "city": "Mumbai", "category": "Retreat" }
+        }
+      },
+      "adminUpdate": {
+        "singleField": { "title": "Updated Title" },
+        "multipleFields": { "title": "New Title", "price": 2000, "featured": true },
+        "reactivate": { "isActive": true },
+        "deactivate": { "isActive": false },
+        "emptyBody": {},
+        "invalidCategory": { "category": "InvalidCategory" }
+      }
+    },
+    "bookings": {
+      "create": {
+        "valid": { "experienceId": "550e8400-e29b-41d4-a716-446655440000" },
+        "invalid": {
+          "missingExperienceId": {},
+          "emptyExperienceId": { "experienceId": "" },
+          "nullExperienceId": { "experienceId": null },
+          "invalidUUID": { "experienceId": "not-a-valid-uuid" },
+          "nonExistentExperience": { "experienceId": "00000000-0000-0000-0000-000000000000" }
+        }
+      },
+      "listFilters": {
+        "all": "",
+        "pending": "?status=PENDING",
+        "confirmed": "?status=CONFIRMED",
+        "cancelled": "?status=CANCELLED",
+        "invalidStatus": "?status=INVALID"
+      }
+    },
+    "webhooks": {
+      "bookingUpdate": {
+        "confirmedWithBookingRef": {
+          "booking_ref": "ext-uuid-12345",
+          "status": "confirmed"
+        },
+        "confirmedWithReference": {
+          "reference": "ext-uuid-12345",
+          "status": "confirmed"
+        },
+        "confirmedWithExternalRef": {
+          "externalRef": "ext-uuid-12345",
+          "status": "confirmed"
+        },
+        "statusVariations": {
+          "confirmed": { "booking_ref": "uuid", "status": "confirmed" },
+          "success": { "booking_ref": "uuid", "status": "success" },
+          "completed": { "booking_ref": "uuid", "status": "completed" },
+          "cancelled": { "booking_ref": "uuid", "status": "cancelled" },
+          "failed": { "booking_ref": "uuid", "status": "failed" },
+          "canceled": { "booking_ref": "uuid", "status": "canceled" }
+        },
+        "withProvider": {
+          "booking_ref": "uuid",
+          "status": "confirmed",
+          "provider": "partner_system"
+        },
+        "edgeCases": {
+          "emptyBody": {},
+          "missingReference": { "status": "confirmed" },
+          "invalidReference": { "booking_ref": "invalid-uuid", "status": "confirmed" },
+          "unknownStatus": { "booking_ref": "uuid", "status": "unknown_status" },
+          "uppercaseStatus": { "booking_ref": "uuid", "status": "CONFIRMED" }
+        }
+      },
+      "headers": {
+        "withBookingRef": { "X-Booking-Ref": "ext-uuid-12345" },
+        "withProvider": { "X-Provider": "partner_system" },
+        "combined": { "X-Booking-Ref": "ext-uuid-12345", "X-Provider": "partner_system" }
+      }
+    }
+  },
+  "validEnums": {
+    "cities": [
+      "Mumbai",
+      "Delhi",
+      "Bangalore",
+      "Chennai",
+      "Kolkata",
+      "Hyderabad",
+      "Pune",
+      "Jaipur",
+      "Goa",
+      "Ahmedabad",
+      "Kochi",
+      "Rishikesh",
+      "Varanasi",
+      "Lucknow",
+      "Chandigarh"
+    ],
+    "categories": [
+      "Retreat",
+      "Meditation",
+      "Sound Healing",
+      "Astrology",
+      "Tarot",
+      "Mental Health",
+      "Bhajan Rave",
+      "Conscious Club"
+    ],
+    "interests": [
+      "meditation",
+      "yoga",
+      "astrology",
+      "tarot",
+      "sound-healing",
+      "mental-health",
+      "spirituality",
+      "wellness",
+      "conscious-living",
+      "breathwork",
+      "mindfulness",
+      "healing",
+      "self-discovery"
+    ],
+    "bookingStatuses": [
+      "PENDING",
+      "CONFIRMED",
+      "CANCELLED"
+    ],
+    "webhookStatusMappings": {
+      "toConfirmed": ["confirmed", "success", "completed"],
+      "toCancelled": ["cancelled", "failed", "canceled"]
+    }
+  },
+  "sampleUUIDs": {
+    "valid": [
+      "550e8400-e29b-41d4-a716-446655440000",
+      "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+      "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+      "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+    ],
+    "invalid": [
+      "not-a-uuid",
+      "123",
+      "",
+      "12345678-1234-1234-1234-12345678901",
+      "12345678-1234-1234-1234-1234567890123"
+    ]
+  },
+  "testUsers": {
+    "adminUsers": [
+      { "email": "admin@abundance.com", "role": "admin" },
+      { "email": "superadmin@abundance.com", "role": "admin" },
+      { "email": "ADMIN@ABUNDANCE.COM", "role": "admin", "note": "case insensitive test" }
+    ],
+    "regularUsers": [
+      { "email": "user1@test.com", "role": "user" },
+      { "email": "user2@test.com", "role": "user" },
+      { "email": "newuser@test.com", "role": "user", "note": "new registration test" }
+    ],
+    "edgeCaseUsers": [
+      { "email": "user+tag@test.com", "note": "plus addressing" },
+      { "email": "user.name@test.com", "note": "dot in local part" },
+      { "email": "USER@TEST.COM", "note": "uppercase" }
+    ]
+  },
+  "pointsReference": {
+    "profileCompletion": 10,
+    "quizCompletion": 5,
+    "bookingCreation": 20,
+    "scenarios": {
+      "newUser": 0,
+      "profileOnly": 10,
+      "profilePlusQuiz": 15,
+      "profilePlusBooking": 30,
+      "allActions": 35,
+      "multipleBookings": "10 + 5 + (20 * n)"
+    }
+  },
+  "httpStatusCodes": {
+    "success": {
+      "200": "OK - Request successful",
+      "201": "Created - Resource created successfully"
+    },
+    "clientErrors": {
+      "400": "Bad Request - Invalid input/validation error",
+      "401": "Unauthorized - Missing or invalid authentication",
+      "403": "Forbidden - Insufficient permissions",
+      "404": "Not Found - Resource not found"
+    },
+    "serverErrors": {
+      "500": "Internal Server Error"
+    }
+  }
+}
