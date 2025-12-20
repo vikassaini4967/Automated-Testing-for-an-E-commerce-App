@@ -1,0 +1,3511 @@
+{
+  "info": {
+    "_postman_id": "abundance-movement-collection",
+    "name": "Abundance Movement API",
+    "description": "Complete API collection for the Abundance Movement platform - a wellness and spiritual experiences booking platform.\n\n## Features\n- Email OTP Authentication\n- Google OAuth Integration\n- User Profile Management\n- Experience Discovery & Search\n- Booking Management\n- Rewards System\n- Admin Operations\n- Webhook Integration\n\n## Base URL\n`https://api-abundance.safle.com`\n\n## Authentication\nMost endpoints require Bearer token authentication. Use the auth endpoints to obtain a token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api-abundance.safle.com",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Authentication",
+      "description": "Authentication endpoints including Email OTP and Google OAuth",
+      "item": [
+        {
+          "name": "Send OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/otp/send",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "otp",
+                "send"
+              ]
+            },
+            "description": "Send OTP to email address for authentication.\n\n**Test Cases:**\n- AUTH-OTP-001 to AUTH-OTP-013\n\n**Notes:**\n- OTP expires after 10 minutes\n- Sending new OTP invalidates previous one\n- Email is case-insensitive",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{testEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Success - OTP Sent",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/otp/send",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "otp",
+                    "send"
+                  ]
+                },
+                "description": "Send OTP to email address for authentication.\n\n**Test Cases:**\n- AUTH-OTP-001 to AUTH-OTP-013\n\n**Notes:**\n- OTP expires after 10 minutes\n- Sending new OTP invalidates previous one\n- Email is case-insensitive",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{testEmail}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"OTP sent successfully\"\n}"
+            },
+            {
+              "name": "Error - Invalid Email Format",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/otp/send",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "otp",
+                    "send"
+                  ]
+                },
+                "description": "Send OTP to email address for authentication.\n\n**Test Cases:**\n- AUTH-OTP-001 to AUTH-OTP-013\n\n**Notes:**\n- OTP expires after 10 minutes\n- Sending new OTP invalidates previous one\n- Email is case-insensitive",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{testEmail}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Invalid email format\",\n  \"message\": \"Please provide a valid email address\"\n}"
+            },
+            {
+              "name": "Error - Empty Email",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/otp/send",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "otp",
+                    "send"
+                  ]
+                },
+                "description": "Send OTP to email address for authentication.\n\n**Test Cases:**\n- AUTH-OTP-001 to AUTH-OTP-013\n\n**Notes:**\n- OTP expires after 10 minutes\n- Sending new OTP invalidates previous one\n- Email is case-insensitive",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{testEmail}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Validation error\",\n  \"message\": \"Email is required\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has message\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"message\");",
+                  "    pm.expect(jsonData.message).to.include(\"OTP\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response time is acceptable\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/otp/verify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "otp",
+                "verify"
+              ]
+            },
+            "description": "Verify OTP and get authentication token.\n\n**Test Cases:**\n- AUTH-VER-001 to AUTH-VER-015\n\n**Notes:**\n- Returns JWT token on success\n- OTP can only be used once\n- isNewUser indicates if this is a new registration",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"code\": \"{{otpCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Success - New User",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/otp/verify",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "otp",
+                    "verify"
+                  ]
+                },
+                "description": "Verify OTP and get authentication token.\n\n**Test Cases:**\n- AUTH-VER-001 to AUTH-VER-015\n\n**Notes:**\n- Returns JWT token on success\n- OTP can only be used once\n- isNewUser indicates if this is a new registration",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"code\": \"{{otpCode}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"user\": {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"email\": \"newuser@test.com\",\n    \"name\": null,\n    \"city\": null,\n    \"interests\": [],\n    \"createdAt\": \"2024-12-19T10:00:00.000Z\"\n  },\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI1NTBlODQwMC1lMjliLTQxZDQtYTcxNi00NDY2NTU0NDAwMDAiLCJpYXQiOjE3MzQ2MDAwMDAsImV4cCI6MTczNDY4NjQwMH0.example_signature\",\n  \"isNewUser\": true\n}"
+            },
+            {
+              "name": "Success - Existing User",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/otp/verify",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "otp",
+                    "verify"
+                  ]
+                },
+                "description": "Verify OTP and get authentication token.\n\n**Test Cases:**\n- AUTH-VER-001 to AUTH-VER-015\n\n**Notes:**\n- Returns JWT token on success\n- OTP can only be used once\n- isNewUser indicates if this is a new registration",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"code\": \"{{otpCode}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"user\": {\n    \"id\": \"6ba7b810-9dad-11d1-80b4-00c04fd430c8\",\n    \"email\": \"existing@test.com\",\n    \"name\": \"John Doe\",\n    \"city\": \"Mumbai\",\n    \"interests\": [\n      \"yoga\",\n      \"meditation\"\n    ],\n    \"createdAt\": \"2024-01-15T08:30:00.000Z\"\n  },\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YmE3YjgxMC05ZGFkLTExZDEtODBiNC0wMGMwNGZkNDMwYzgiLCJpYXQiOjE3MzQ2MDAwMDAsImV4cCI6MTczNDY4NjQwMH0.example_signature\",\n  \"isNewUser\": false\n}"
+            },
+            {
+              "name": "Error - Invalid OTP",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/otp/verify",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "otp",
+                    "verify"
+                  ]
+                },
+                "description": "Verify OTP and get authentication token.\n\n**Test Cases:**\n- AUTH-VER-001 to AUTH-VER-015\n\n**Notes:**\n- Returns JWT token on success\n- OTP can only be used once\n- isNewUser indicates if this is a new registration",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"code\": \"{{otpCode}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Error",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Invalid OTP\",\n  \"message\": \"The OTP code is incorrect or expired\"\n}"
+            },
+            {
+              "name": "Error - OTP Expired",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/otp/verify",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "otp",
+                    "verify"
+                  ]
+                },
+                "description": "Verify OTP and get authentication token.\n\n**Test Cases:**\n- AUTH-VER-001 to AUTH-VER-015\n\n**Notes:**\n- Returns JWT token on success\n- OTP can only be used once\n- isNewUser indicates if this is a new registration",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"code\": \"{{otpCode}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Error",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"OTP expired\",\n  \"message\": \"The OTP has expired. Please request a new one.\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has token\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"token\");",
+                  "});",
+                  "",
+                  "pm.test(\"Token is valid JWT format\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const token = jsonData.token;",
+                  "    const jwtRegex = /^[A-Za-z0-9-_]+\\.[A-Za-z0-9-_]+\\.[A-Za-z0-9-_]+$/;",
+                  "    pm.expect(token).to.match(jwtRegex);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has user object\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"user\");",
+                  "    pm.expect(jsonData.user).to.have.property(\"id\");",
+                  "    pm.expect(jsonData.user).to.have.property(\"email\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response has isNewUser flag\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"isNewUser\");",
+                  "    pm.expect(jsonData.isNewUser).to.be.a(\"boolean\");",
+                  "});",
+                  "",
+                  "// Save token and userId for subsequent requests",
+                  "if (pm.response.code === 200) {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.environment.set(\"authToken\", jsonData.token);",
+                  "    pm.environment.set(\"userId\", jsonData.user.id);",
+                  "    console.log(\"Token saved to environment\");",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Google OAuth Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/google",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "google"
+              ]
+            },
+            "description": "Authenticate using Google OAuth ID token.\n\n**Test Cases:**\n- AUTH-GOO-001 to AUTH-GOO-009\n\n**Notes:**\n- Requires valid Google ID token\n- Creates new account if user doesn't exist\n- Links to existing account if email matches",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idToken\": \"{{googleIdToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Success - New User",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/google",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "google"
+                  ]
+                },
+                "description": "Authenticate using Google OAuth ID token.\n\n**Test Cases:**\n- AUTH-GOO-001 to AUTH-GOO-009\n\n**Notes:**\n- Requires valid Google ID token\n- Creates new account if user doesn't exist\n- Links to existing account if email matches",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"idToken\": \"{{googleIdToken}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"user\": {\n    \"id\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\",\n    \"email\": \"googleuser@gmail.com\",\n    \"name\": \"Google User\",\n    \"city\": null,\n    \"interests\": []\n  },\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example\",\n  \"isNewUser\": true\n}"
+            },
+            {
+              "name": "Error - Invalid Token",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/google",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "google"
+                  ]
+                },
+                "description": "Authenticate using Google OAuth ID token.\n\n**Test Cases:**\n- AUTH-GOO-001 to AUTH-GOO-009\n\n**Notes:**\n- Requires valid Google ID token\n- Creates new account if user doesn't exist\n- Links to existing account if email matches",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"idToken\": \"{{googleIdToken}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Error",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Invalid token\",\n  \"message\": \"The Google ID token is invalid or expired\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has token\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"token\");",
+                  "});",
+                  "",
+                  "pm.test(\"Token is valid JWT\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const jwtRegex = /^[A-Za-z0-9-_]+\\.[A-Za-z0-9-_]+\\.[A-Za-z0-9-_]+$/;",
+                  "    pm.expect(jsonData.token).to.match(jwtRegex);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has user object\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"user\");",
+                  "});",
+                  "",
+                  "// Save token on success",
+                  "if (pm.response.code === 200) {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.environment.set(\"authToken\", jsonData.token);",
+                  "    pm.environment.set(\"userId\", jsonData.user.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Get the currently authenticated user's information.\n\n**Test Cases:**\n- AUTH-ME-001 to AUTH-ME-008\n\n**Requires:** Bearer token authentication"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ]
+                },
+                "description": "Get the currently authenticated user's information.\n\n**Test Cases:**\n- AUTH-ME-001 to AUTH-ME-008\n\n**Requires:** Bearer token authentication"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"user\": {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"email\": \"user@test.com\",\n    \"name\": \"John Doe\",\n    \"city\": \"Mumbai\",\n    \"interests\": [\n      \"yoga\",\n      \"meditation\"\n    ],\n    \"createdAt\": \"2024-01-15T08:30:00.000Z\"\n  }\n}"
+            },
+            {
+              "name": "Error - No Token",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ]
+                },
+                "description": "Get the currently authenticated user's information.\n\n**Test Cases:**\n- AUTH-ME-001 to AUTH-ME-008\n\n**Requires:** Bearer token authentication"
+              },
+              "status": "Error",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Unauthorized\",\n  \"message\": \"No authentication token provided\"\n}"
+            },
+            {
+              "name": "Error - Invalid Token",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ]
+                },
+                "description": "Get the currently authenticated user's information.\n\n**Test Cases:**\n- AUTH-ME-001 to AUTH-ME-008\n\n**Requires:** Bearer token authentication"
+              },
+              "status": "Error",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Unauthorized\",\n  \"message\": \"Invalid or expired token\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has user object\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"user\");",
+                  "});",
+                  "",
+                  "pm.test(\"User has required fields\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const user = jsonData.user;",
+                  "    pm.expect(user).to.have.property(\"id\");",
+                  "    pm.expect(user).to.have.property(\"email\");",
+                  "    pm.expect(user).to.have.property(\"createdAt\");",
+                  "});",
+                  "",
+                  "pm.test(\"User ID is valid UUID\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;",
+                  "    pm.expect(jsonData.user.id).to.match(uuidRegex);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. User Profile",
+      "description": "User profile management endpoints",
+      "item": [
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "profile"
+              ]
+            },
+            "description": "Get the authenticated user's profile details.\n\n**Test Cases:**\n- PROF-001 to PROF-006\n\n**Requires:** Bearer token authentication"
+          },
+          "response": [
+            {
+              "name": "Success - Complete Profile",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/users/profile",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "profile"
+                  ]
+                },
+                "description": "Get the authenticated user's profile details.\n\n**Test Cases:**\n- PROF-001 to PROF-006\n\n**Requires:** Bearer token authentication"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"email\": \"user@test.com\",\n  \"name\": \"John Doe\",\n  \"city\": \"Mumbai\",\n  \"interests\": [\n    \"yoga\",\n    \"meditation\",\n    \"spirituality\"\n  ],\n  \"quizResponses\": {\n    \"q1\": \"a\",\n    \"q2\": \"b\",\n    \"q3\": \"c\"\n  },\n  \"isProfileComplete\": true,\n  \"isQuizComplete\": true,\n  \"createdAt\": \"2024-01-15T08:30:00.000Z\",\n  \"updatedAt\": \"2024-12-19T10:00:00.000Z\"\n}"
+            },
+            {
+              "name": "Success - Incomplete Profile",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/users/profile",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "profile"
+                  ]
+                },
+                "description": "Get the authenticated user's profile details.\n\n**Test Cases:**\n- PROF-001 to PROF-006\n\n**Requires:** Bearer token authentication"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"6ba7b810-9dad-11d1-80b4-00c04fd430c8\",\n  \"email\": \"newuser@test.com\",\n  \"name\": null,\n  \"city\": null,\n  \"interests\": [],\n  \"quizResponses\": null,\n  \"isProfileComplete\": false,\n  \"isQuizComplete\": false,\n  \"createdAt\": \"2024-12-19T10:00:00.000Z\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has profile data\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"id\");",
+                  "    pm.expect(jsonData).to.have.property(\"email\");",
+                  "});",
+                  "",
+                  "pm.test(\"Profile has optional fields\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    // These may be null for new users",
+                  "    pm.expect(jsonData).to.have.property(\"name\");",
+                  "    pm.expect(jsonData).to.have.property(\"city\");",
+                  "    pm.expect(jsonData).to.have.property(\"interests\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/profile/update",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "profile",
+                "update"
+              ]
+            },
+            "description": "Update the authenticated user's profile.\n\n**Test Cases:**\n- PROF-007 to PROF-024\n\n**Fields:**\n- name: User's display name\n- city: Must be a valid Indian city\n- interests: Array of interest tags\n- quizResponses: Object with quiz answers\n\n**Notes:**\n- First profile completion awards 10 points\n- Quiz completion awards 5 points (requires profile complete)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"city\": \"Mumbai\",\n  \"interests\": [\n    \"yoga\",\n    \"meditation\",\n    \"spirituality\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Success - Full Update",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/users/profile/update",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "profile",
+                    "update"
+                  ]
+                },
+                "description": "Update the authenticated user's profile.\n\n**Test Cases:**\n- PROF-007 to PROF-024\n\n**Fields:**\n- name: User's display name\n- city: Must be a valid Indian city\n- interests: Array of interest tags\n- quizResponses: Object with quiz answers\n\n**Notes:**\n- First profile completion awards 10 points\n- Quiz completion awards 5 points (requires profile complete)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"John Doe\",\n  \"city\": \"Mumbai\",\n  \"interests\": [\n    \"yoga\",\n    \"meditation\",\n    \"spirituality\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"email\": \"user@test.com\",\n  \"name\": \"John Doe\",\n  \"city\": \"Mumbai\",\n  \"interests\": [\n    \"yoga\",\n    \"meditation\",\n    \"spirituality\"\n  ],\n  \"isProfileComplete\": true,\n  \"updatedAt\": \"2024-12-19T10:00:00.000Z\"\n}"
+            },
+            {
+              "name": "Error - Invalid City",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/users/profile/update",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "profile",
+                    "update"
+                  ]
+                },
+                "description": "Update the authenticated user's profile.\n\n**Test Cases:**\n- PROF-007 to PROF-024\n\n**Fields:**\n- name: User's display name\n- city: Must be a valid Indian city\n- interests: Array of interest tags\n- quizResponses: Object with quiz answers\n\n**Notes:**\n- First profile completion awards 10 points\n- Quiz completion awards 5 points (requires profile complete)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"John Doe\",\n  \"city\": \"Mumbai\",\n  \"interests\": [\n    \"yoga\",\n    \"meditation\",\n    \"spirituality\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Validation error\",\n  \"message\": \"Invalid city. Please select from available cities.\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has updated user\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"id\");",
+                  "});",
+                  "",
+                  "pm.test(\"Profile fields are updated\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const requestBody = JSON.parse(pm.request.body.raw);",
+                  "    ",
+                  "    if (requestBody.name) {",
+                  "        pm.expect(jsonData.name).to.equal(requestBody.name);",
+                  "    }",
+                  "    if (requestBody.city) {",
+                  "        pm.expect(jsonData.city).to.equal(requestBody.city);",
+                  "    }",
+                  "    if (requestBody.interests) {",
+                  "        pm.expect(jsonData.interests).to.deep.equal(requestBody.interests);",
+                  "    }",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Profile - Name Only",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/profile/update",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "profile",
+                "update"
+              ]
+            },
+            "description": "Update only the user's name.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Smith\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Name is updated\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.name).to.equal(\"Jane Smith\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Profile - Quiz Responses",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/profile/update",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "profile",
+                "update"
+              ]
+            },
+            "description": "Submit quiz responses. Awards 5 points if profile is complete.\n\n**Notes:**\n- Requires profile to be complete first\n- One-time points award",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quizResponses\": {\n    \"q1\": \"meditation\",\n    \"q2\": \"morning\",\n    \"q3\": \"peace\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Quiz responses saved\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"quizResponses\");",
+                  "    pm.expect(jsonData.isQuizComplete).to.equal(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Experiences",
+      "description": "Experience discovery and search endpoints",
+      "item": [
+        {
+          "name": "List Experiences",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/experiences",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "experiences"
+              ]
+            },
+            "description": "List all active experiences with optional filtering.\n\n**Query Parameters:**\n- city: Filter by city (e.g., Mumbai, Delhi)\n- category: Filter by category\n- interests: Comma-separated interest tags\n- search: Search in title/description\n- featured: true/false\n- page: Page number (default 1)\n- limit: Items per page (default 10)\n\n**Notes:**\n- No authentication required\n- Only returns active experiences (isActive: true)",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Success - List All",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/experiences",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "experiences"
+                  ]
+                },
+                "description": "List all active experiences with optional filtering.\n\n**Query Parameters:**\n- city: Filter by city (e.g., Mumbai, Delhi)\n- category: Filter by category\n- interests: Comma-separated interest tags\n- search: Search in title/description\n- featured: true/false\n- page: Page number (default 1)\n- limit: Items per page (default 10)\n\n**Notes:**\n- No authentication required\n- Only returns active experiences (isActive: true)",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"title\": \"Morning Yoga Session\",\n      \"description\": \"Start your day with energizing yoga\",\n      \"city\": \"Mumbai\",\n      \"category\": \"Retreat\",\n      \"price\": 500,\n      \"hostName\": \"Yoga Master\",\n      \"featured\": true,\n      \"isActive\": true\n    },\n    {\n      \"id\": \"6ba7b810-9dad-11d1-80b4-00c04fd430c8\",\n      \"title\": \"Meditation Retreat\",\n      \"description\": \"Weekend meditation retreat in Rishikesh\",\n      \"city\": \"Rishikesh\",\n      \"category\": \"Meditation\",\n      \"price\": 15000,\n      \"hostName\": \"Guru Ananda\",\n      \"featured\": true,\n      \"isActive\": true\n    }\n  ],\n  \"pagination\": {\n    \"page\": 1,\n    \"limit\": 10,\n    \"total\": 2,\n    \"totalPages\": 1\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is array or has data array\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const experiences = Array.isArray(jsonData) ? jsonData : jsonData.data;",
+                  "    pm.expect(experiences).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"Experiences have required fields\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const experiences = Array.isArray(jsonData) ? jsonData : jsonData.data;",
+                  "    if (experiences.length > 0) {",
+                  "        const exp = experiences[0];",
+                  "        pm.expect(exp).to.have.property(\"id\");",
+                  "        pm.expect(exp).to.have.property(\"title\");",
+                  "        pm.expect(exp).to.have.property(\"city\");",
+                  "        pm.expect(exp).to.have.property(\"category\");",
+                  "    }",
+                  "});",
+                  "",
+                  "// Save first experience ID for testing",
+                  "const jsonData = pm.response.json();",
+                  "const experiences = Array.isArray(jsonData) ? jsonData : jsonData.data;",
+                  "if (experiences && experiences.length > 0) {",
+                  "    pm.environment.set(\"experienceId\", experiences[0].id);",
+                  "    console.log(\"Experience ID saved: \" + experiences[0].id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Experiences - By City",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/experiences?city=Mumbai",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "experiences"
+              ],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "Mumbai",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "List experiences filtered by city.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"All experiences are from specified city\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const experiences = Array.isArray(jsonData) ? jsonData : jsonData.data;",
+                  "    experiences.forEach(exp => {",
+                  "        pm.expect(exp.city.toLowerCase()).to.equal(\"mumbai\");",
+                  "    });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Experiences - By Category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/experiences?category=Meditation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "experiences"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "Meditation",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "List experiences filtered by category.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"All experiences are in specified category\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const experiences = Array.isArray(jsonData) ? jsonData : jsonData.data;",
+                  "    experiences.forEach(exp => {",
+                  "        pm.expect(exp.category).to.equal(\"Meditation\");",
+                  "    });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Experiences - Featured Only",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/experiences?featured=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "experiences"
+              ],
+              "query": [
+                {
+                  "key": "featured",
+                  "value": "true",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "List only featured experiences.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"All experiences are featured\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const experiences = Array.isArray(jsonData) ? jsonData : jsonData.data;",
+                  "    experiences.forEach(exp => {",
+                  "        pm.expect(exp.featured).to.equal(true);",
+                  "    });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Experiences - Search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/experiences?search=yoga",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "experiences"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "yoga",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "Search experiences by keyword in title and description.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Search results are relevant\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const experiences = Array.isArray(jsonData) ? jsonData : jsonData.data;",
+                  "    experiences.forEach(exp => {",
+                  "        const searchTerm = \"yoga\";",
+                  "        const inTitle = exp.title.toLowerCase().includes(searchTerm);",
+                  "        const inDesc = exp.description && exp.description.toLowerCase().includes(searchTerm);",
+                  "        pm.expect(inTitle || inDesc).to.equal(true);",
+                  "    });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Experiences - Combined Filters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/experiences?city=Mumbai&featured=true&page=1&limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "experiences"
+              ],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "Mumbai",
+                  "description": ""
+                },
+                {
+                  "key": "featured",
+                  "value": "true",
+                  "description": ""
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": ""
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "List experiences with multiple filters combined.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Experience by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/experiences/{{experienceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "experiences",
+                "{{experienceId}}"
+              ]
+            },
+            "description": "Get detailed information about a specific experience.\n\n**Path Parameters:**\n- experienceId: UUID of the experience",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/experiences/{{experienceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "experiences",
+                    "{{experienceId}}"
+                  ]
+                },
+                "description": "Get detailed information about a specific experience.\n\n**Path Parameters:**\n- experienceId: UUID of the experience",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"title\": \"Weekend Meditation Retreat\",\n  \"description\": \"A peaceful 3-day retreat focusing on mindfulness and inner peace. Join us in the serene hills of Rishikesh for an unforgettable experience.\",\n  \"city\": \"Rishikesh\",\n  \"category\": \"Meditation\",\n  \"price\": 15000,\n  \"imageUrl\": \"https://example.com/images/retreat.jpg\",\n  \"hostName\": \"Guru Ananda\",\n  \"startDate\": \"2024-04-01T09:00:00.000Z\",\n  \"endDate\": \"2024-04-03T18:00:00.000Z\",\n  \"featured\": true,\n  \"interests\": [\n    \"meditation\",\n    \"yoga\",\n    \"spirituality\"\n  ],\n  \"isActive\": true,\n  \"createdAt\": \"2024-01-15T08:30:00.000Z\"\n}"
+            },
+            {
+              "name": "Error - Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/experiences/{{experienceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "experiences",
+                    "{{experienceId}}"
+                  ]
+                },
+                "description": "Get detailed information about a specific experience.\n\n**Path Parameters:**\n- experienceId: UUID of the experience",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Error",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Not found\",\n  \"message\": \"Experience not found\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has experience details\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"id\");",
+                  "    pm.expect(jsonData).to.have.property(\"title\");",
+                  "    pm.expect(jsonData).to.have.property(\"description\");",
+                  "    pm.expect(jsonData).to.have.property(\"city\");",
+                  "    pm.expect(jsonData).to.have.property(\"category\");",
+                  "});",
+                  "",
+                  "pm.test(\"ID matches requested ID\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const requestedId = pm.environment.get(\"experienceId\");",
+                  "    pm.expect(jsonData.id).to.equal(requestedId);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Bookings",
+      "description": "Booking management endpoints",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bookings"
+              ]
+            },
+            "description": "Create a new booking for an experience.\n\n**Test Cases:**\n- BOOK-001 to BOOK-013\n\n**Notes:**\n- Awards 20 points per booking\n- Initial status is PENDING\n- externalRef is generated for webhook integration\n\n**Requires:** Bearer token authentication",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"experienceId\": \"{{experienceId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings"
+                  ]
+                },
+                "description": "Create a new booking for an experience.\n\n**Test Cases:**\n- BOOK-001 to BOOK-013\n\n**Notes:**\n- Awards 20 points per booking\n- Initial status is PENDING\n- externalRef is generated for webhook integration\n\n**Requires:** Bearer token authentication",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"experienceId\": \"{{experienceId}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"userId\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"experienceId\": \"6ba7b810-9dad-11d1-80b4-00c04fd430c8\",\n  \"status\": \"PENDING\",\n  \"externalRef\": \"ext-abc123-def456\",\n  \"confirmedAt\": null,\n  \"createdAt\": \"2024-12-19T10:00:00.000Z\"\n}"
+            },
+            {
+              "name": "Error - Experience Not Found",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings"
+                  ]
+                },
+                "description": "Create a new booking for an experience.\n\n**Test Cases:**\n- BOOK-001 to BOOK-013\n\n**Notes:**\n- Awards 20 points per booking\n- Initial status is PENDING\n- externalRef is generated for webhook integration\n\n**Requires:** Bearer token authentication",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"experienceId\": \"{{experienceId}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Error",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Not found\",\n  \"message\": \"Experience not found\"\n}"
+            },
+            {
+              "name": "Error - Invalid Experience ID",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings"
+                  ]
+                },
+                "description": "Create a new booking for an experience.\n\n**Test Cases:**\n- BOOK-001 to BOOK-013\n\n**Notes:**\n- Awards 20 points per booking\n- Initial status is PENDING\n- externalRef is generated for webhook integration\n\n**Requires:** Bearer token authentication",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"experienceId\": \"{{experienceId}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Validation error\",\n  \"message\": \"Invalid experience ID format\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has booking details\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"id\");",
+                  "    pm.expect(jsonData).to.have.property(\"status\");",
+                  "    pm.expect(jsonData).to.have.property(\"experienceId\");",
+                  "});",
+                  "",
+                  "pm.test(\"Booking status is PENDING\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.equal(\"PENDING\");",
+                  "});",
+                  "",
+                  "pm.test(\"Booking has externalRef\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"externalRef\");",
+                  "});",
+                  "",
+                  "// Save booking details for subsequent tests",
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.environment.set(\"bookingId\", jsonData.id);",
+                  "    pm.environment.set(\"bookingRef\", jsonData.externalRef);",
+                  "    console.log(\"Booking ID saved: \" + jsonData.id);",
+                  "    console.log(\"Booking Ref saved: \" + jsonData.externalRef);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "List User Bookings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bookings"
+              ]
+            },
+            "description": "List all bookings for the authenticated user.\n\n**Test Cases:**\n- BOOK-014 to BOOK-018\n\n**Query Parameters:**\n- status: Filter by status (PENDING, CONFIRMED, CANCELLED)\n\n**Requires:** Bearer token authentication"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings"
+                  ]
+                },
+                "description": "List all bookings for the authenticated user.\n\n**Test Cases:**\n- BOOK-014 to BOOK-018\n\n**Query Parameters:**\n- status: Filter by status (PENDING, CONFIRMED, CANCELLED)\n\n**Requires:** Bearer token authentication"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n    \"experienceId\": \"6ba7b810-9dad-11d1-80b4-00c04fd430c8\",\n    \"status\": \"PENDING\",\n    \"externalRef\": \"ext-abc123\",\n    \"createdAt\": \"2024-12-19T10:00:00.000Z\"\n  },\n  {\n    \"id\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\",\n    \"experienceId\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"status\": \"CONFIRMED\",\n    \"externalRef\": \"ext-def456\",\n    \"confirmedAt\": \"2024-12-18T14:00:00.000Z\",\n    \"createdAt\": \"2024-12-18T10:00:00.000Z\"\n  }\n]"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is array\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const bookings = Array.isArray(jsonData) ? jsonData : jsonData.data;",
+                  "    pm.expect(bookings).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"Bookings have required fields\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const bookings = Array.isArray(jsonData) ? jsonData : jsonData.data;",
+                  "    if (bookings.length > 0) {",
+                  "        const booking = bookings[0];",
+                  "        pm.expect(booking).to.have.property(\"id\");",
+                  "        pm.expect(booking).to.have.property(\"status\");",
+                  "        pm.expect(booking).to.have.property(\"experienceId\");",
+                  "    }",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Bookings - By Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings?status=PENDING",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bookings"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "PENDING",
+                  "description": ""
+                }
+              ]
+            },
+            "description": "List bookings filtered by status."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"All bookings have requested status\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const bookings = Array.isArray(jsonData) ? jsonData : jsonData.data;",
+                  "    bookings.forEach(booking => {",
+                  "        pm.expect(booking.status).to.equal(\"PENDING\");",
+                  "    });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Booking by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bookings",
+                "{{bookingId}}"
+              ]
+            },
+            "description": "Get detailed information about a specific booking.\n\n**Test Cases:**\n- BOOK-019 to BOOK-022\n\n**Requires:** Bearer token authentication"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings/{{bookingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    "{{bookingId}}"
+                  ]
+                },
+                "description": "Get detailed information about a specific booking.\n\n**Test Cases:**\n- BOOK-019 to BOOK-022\n\n**Requires:** Bearer token authentication"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"userId\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"experienceId\": \"6ba7b810-9dad-11d1-80b4-00c04fd430c8\",\n  \"status\": \"CONFIRMED\",\n  \"externalRef\": \"ext-abc123-def456\",\n  \"confirmedAt\": \"2024-12-19T12:00:00.000Z\",\n  \"createdAt\": \"2024-12-19T10:00:00.000Z\",\n  \"experience\": {\n    \"id\": \"6ba7b810-9dad-11d1-80b4-00c04fd430c8\",\n    \"title\": \"Meditation Retreat\",\n    \"city\": \"Rishikesh\"\n  }\n}"
+            },
+            {
+              "name": "Error - Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings/{{bookingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    "{{bookingId}}"
+                  ]
+                },
+                "description": "Get detailed information about a specific booking.\n\n**Test Cases:**\n- BOOK-019 to BOOK-022\n\n**Requires:** Bearer token authentication"
+              },
+              "status": "Error",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Not found\",\n  \"message\": \"Booking not found\"\n}"
+            },
+            {
+              "name": "Error - Unauthorized",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings/{{bookingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    "{{bookingId}}"
+                  ]
+                },
+                "description": "Get detailed information about a specific booking.\n\n**Test Cases:**\n- BOOK-019 to BOOK-022\n\n**Requires:** Bearer token authentication"
+              },
+              "status": "Error",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Forbidden\",\n  \"message\": \"You can only view your own bookings\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has booking details\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"id\");",
+                  "    pm.expect(jsonData).to.have.property(\"status\");",
+                  "    pm.expect(jsonData).to.have.property(\"experience\");",
+                  "});",
+                  "",
+                  "pm.test(\"ID matches requested ID\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const requestedId = pm.environment.get(\"bookingId\");",
+                  "    pm.expect(jsonData.id).to.equal(requestedId);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bookings",
+                "{{bookingId}}"
+              ]
+            },
+            "description": "Cancel a booking.\n\n**Test Cases:**\n- BOOK-023 to BOOK-027\n\n**Notes:**\n- Can only cancel your own bookings\n- Cannot cancel already completed bookings\n\n**Requires:** Bearer token authentication"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings/{{bookingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    "{{bookingId}}"
+                  ]
+                },
+                "description": "Cancel a booking.\n\n**Test Cases:**\n- BOOK-023 to BOOK-027\n\n**Notes:**\n- Can only cancel your own bookings\n- Cannot cancel already completed bookings\n\n**Requires:** Bearer token authentication"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"status\": \"CANCELLED\",\n  \"message\": \"Booking cancelled successfully\"\n}"
+            },
+            {
+              "name": "Error - Already Cancelled",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings/{{bookingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    "{{bookingId}}"
+                  ]
+                },
+                "description": "Cancel a booking.\n\n**Test Cases:**\n- BOOK-023 to BOOK-027\n\n**Notes:**\n- Can only cancel your own bookings\n- Cannot cancel already completed bookings\n\n**Requires:** Bearer token authentication"
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Bad request\",\n  \"message\": \"Booking is already cancelled\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Booking is cancelled\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.equal(\"CANCELLED\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Rewards",
+      "description": "Rewards and points system endpoints",
+      "item": [
+        {
+          "name": "Get Reward Points",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rewards/points",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rewards",
+                "points"
+              ]
+            },
+            "description": "Get the authenticated user's reward points.\n\n**Test Cases:**\n- REW-001 to REW-007\n\n**Points Reference:**\n- Profile Completion: 10 points (one-time)\n- Quiz Completion: 5 points (one-time)\n- Booking Creation: 20 points (per booking)\n\n**Requires:** Bearer token authentication"
+          },
+          "response": [
+            {
+              "name": "Success - New User",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/rewards/points",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "rewards",
+                    "points"
+                  ]
+                },
+                "description": "Get the authenticated user's reward points.\n\n**Test Cases:**\n- REW-001 to REW-007\n\n**Points Reference:**\n- Profile Completion: 10 points (one-time)\n- Quiz Completion: 5 points (one-time)\n- Booking Creation: 20 points (per booking)\n\n**Requires:** Bearer token authentication"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"points\": 0,\n  \"breakdown\": {\n    \"profileCompletion\": 0,\n    \"quizCompletion\": 0,\n    \"bookings\": 0\n  }\n}"
+            },
+            {
+              "name": "Success - Active User",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/rewards/points",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "rewards",
+                    "points"
+                  ]
+                },
+                "description": "Get the authenticated user's reward points.\n\n**Test Cases:**\n- REW-001 to REW-007\n\n**Points Reference:**\n- Profile Completion: 10 points (one-time)\n- Quiz Completion: 5 points (one-time)\n- Booking Creation: 20 points (per booking)\n\n**Requires:** Bearer token authentication"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"points\": 35,\n  \"breakdown\": {\n    \"profileCompletion\": 10,\n    \"quizCompletion\": 5,\n    \"bookings\": 20\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has points\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"points\");",
+                  "    pm.expect(jsonData.points).to.be.a(\"number\");",
+                  "});",
+                  "",
+                  "pm.test(\"Points is non-negative\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.points).to.be.at.least(0);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Admin",
+      "description": "Admin-only endpoints for managing experiences",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{adminToken}}",
+            "type": "string"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "List All Experiences (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/experiences",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "experiences"
+              ]
+            },
+            "description": "List all experiences including inactive ones.\n\n**Test Cases:**\n- ADMIN-001 to ADMIN-003\n\n**Notes:**\n- Includes isActive field\n- Shows soft-deleted experiences\n\n**Requires:** Admin token authentication",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response includes inactive experiences\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const experiences = Array.isArray(jsonData) ? jsonData : jsonData.data;",
+                  "    pm.expect(experiences).to.be.an(\"array\");",
+                  "    // Admin endpoint should show isActive field",
+                  "    if (experiences.length > 0) {",
+                  "        pm.expect(experiences[0]).to.have.property(\"isActive\");",
+                  "    }",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Experience (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/experiences",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "experiences"
+              ]
+            },
+            "description": "Create a new experience.\n\n**Test Cases:**\n- ADMIN-004 to ADMIN-018\n\n**Required Fields:**\n- title: Experience title\n- city: Valid Indian city\n- category: Valid category\n\n**Optional Fields:**\n- description, price, imageUrl, hostName, startDate, endDate, featured, interests\n\n**Requires:** Admin token authentication",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Morning Yoga Session\",\n  \"description\": \"Start your day with energizing yoga in the heart of Mumbai\",\n  \"city\": \"Mumbai\",\n  \"category\": \"Retreat\",\n  \"price\": 500,\n  \"hostName\": \"Yoga Master\",\n  \"startDate\": \"2024-04-01T06:00:00Z\",\n  \"endDate\": \"2024-04-01T08:00:00Z\",\n  \"featured\": false,\n  \"interests\": [\n    \"yoga\",\n    \"wellness\",\n    \"mindfulness\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success - Full Data",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/experiences",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "experiences"
+                  ]
+                },
+                "description": "Create a new experience.\n\n**Test Cases:**\n- ADMIN-004 to ADMIN-018\n\n**Required Fields:**\n- title: Experience title\n- city: Valid Indian city\n- category: Valid category\n\n**Optional Fields:**\n- description, price, imageUrl, hostName, startDate, endDate, featured, interests\n\n**Requires:** Admin token authentication",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Morning Yoga Session\",\n  \"description\": \"Start your day with energizing yoga in the heart of Mumbai\",\n  \"city\": \"Mumbai\",\n  \"category\": \"Retreat\",\n  \"price\": 500,\n  \"hostName\": \"Yoga Master\",\n  \"startDate\": \"2024-04-01T06:00:00Z\",\n  \"endDate\": \"2024-04-01T08:00:00Z\",\n  \"featured\": false,\n  \"interests\": [\n    \"yoga\",\n    \"wellness\",\n    \"mindfulness\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"new-uuid-here\",\n  \"title\": \"Morning Yoga Session\",\n  \"description\": \"Start your day with energizing yoga in the heart of Mumbai\",\n  \"city\": \"Mumbai\",\n  \"category\": \"Retreat\",\n  \"price\": 500,\n  \"hostName\": \"Yoga Master\",\n  \"startDate\": \"2024-04-01T06:00:00.000Z\",\n  \"endDate\": \"2024-04-01T08:00:00.000Z\",\n  \"featured\": false,\n  \"interests\": [\n    \"yoga\",\n    \"wellness\",\n    \"mindfulness\"\n  ],\n  \"isActive\": true,\n  \"createdAt\": \"2024-12-19T10:00:00.000Z\"\n}"
+            },
+            {
+              "name": "Error - Missing Title",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/experiences",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "experiences"
+                  ]
+                },
+                "description": "Create a new experience.\n\n**Test Cases:**\n- ADMIN-004 to ADMIN-018\n\n**Required Fields:**\n- title: Experience title\n- city: Valid Indian city\n- category: Valid category\n\n**Optional Fields:**\n- description, price, imageUrl, hostName, startDate, endDate, featured, interests\n\n**Requires:** Admin token authentication",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Morning Yoga Session\",\n  \"description\": \"Start your day with energizing yoga in the heart of Mumbai\",\n  \"city\": \"Mumbai\",\n  \"category\": \"Retreat\",\n  \"price\": 500,\n  \"hostName\": \"Yoga Master\",\n  \"startDate\": \"2024-04-01T06:00:00Z\",\n  \"endDate\": \"2024-04-01T08:00:00Z\",\n  \"featured\": false,\n  \"interests\": [\n    \"yoga\",\n    \"wellness\",\n    \"mindfulness\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Validation error\",\n  \"message\": \"Title is required\"\n}"
+            },
+            {
+              "name": "Error - Invalid Category",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/experiences",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "experiences"
+                  ]
+                },
+                "description": "Create a new experience.\n\n**Test Cases:**\n- ADMIN-004 to ADMIN-018\n\n**Required Fields:**\n- title: Experience title\n- city: Valid Indian city\n- category: Valid category\n\n**Optional Fields:**\n- description, price, imageUrl, hostName, startDate, endDate, featured, interests\n\n**Requires:** Admin token authentication",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Morning Yoga Session\",\n  \"description\": \"Start your day with energizing yoga in the heart of Mumbai\",\n  \"city\": \"Mumbai\",\n  \"category\": \"Retreat\",\n  \"price\": 500,\n  \"hostName\": \"Yoga Master\",\n  \"startDate\": \"2024-04-01T06:00:00Z\",\n  \"endDate\": \"2024-04-01T08:00:00Z\",\n  \"featured\": false,\n  \"interests\": [\n    \"yoga\",\n    \"wellness\",\n    \"mindfulness\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Validation error\",\n  \"message\": \"Invalid category\"\n}"
+            },
+            {
+              "name": "Error - Unauthorized",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/experiences",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "experiences"
+                  ]
+                },
+                "description": "Create a new experience.\n\n**Test Cases:**\n- ADMIN-004 to ADMIN-018\n\n**Required Fields:**\n- title: Experience title\n- city: Valid Indian city\n- category: Valid category\n\n**Optional Fields:**\n- description, price, imageUrl, hostName, startDate, endDate, featured, interests\n\n**Requires:** Admin token authentication",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Morning Yoga Session\",\n  \"description\": \"Start your day with energizing yoga in the heart of Mumbai\",\n  \"city\": \"Mumbai\",\n  \"category\": \"Retreat\",\n  \"price\": 500,\n  \"hostName\": \"Yoga Master\",\n  \"startDate\": \"2024-04-01T06:00:00Z\",\n  \"endDate\": \"2024-04-01T08:00:00Z\",\n  \"featured\": false,\n  \"interests\": [\n    \"yoga\",\n    \"wellness\",\n    \"mindfulness\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Error",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": \"Forbidden\",\n  \"message\": \"Admin access required\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has created experience\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"id\");",
+                  "    pm.expect(jsonData).to.have.property(\"title\");",
+                  "    pm.expect(jsonData.isActive).to.equal(true);",
+                  "});",
+                  "",
+                  "pm.test(\"Experience ID is valid UUID\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;",
+                  "    pm.expect(jsonData.id).to.match(uuidRegex);",
+                  "});",
+                  "",
+                  "// Save ID for subsequent tests",
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.environment.set(\"experienceId\", jsonData.id);",
+                  "    console.log(\"Created experience ID: \" + jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Experience - Minimal (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/experiences",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "experiences"
+              ]
+            },
+            "description": "Create an experience with minimal required fields.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Quick Meditation\",\n  \"city\": \"Delhi\",\n  \"category\": \"Meditation\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Experience (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/experiences/{{experienceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "experiences",
+                "{{experienceId}}"
+              ]
+            },
+            "description": "Update an existing experience.\n\n**Test Cases:**\n- ADMIN-019 to ADMIN-026\n\n**Notes:**\n- Partial updates supported\n- Can update any field\n\n**Requires:** Admin token authentication",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Experience Title\",\n  \"price\": 1500,\n  \"featured\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Experience is updated\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"id\");",
+                  "    pm.expect(jsonData.title).to.equal(\"Updated Experience Title\");",
+                  "    pm.expect(jsonData.price).to.equal(1500);",
+                  "    pm.expect(jsonData.featured).to.equal(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Soft Delete Experience (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/experiences/{{experienceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "experiences",
+                "{{experienceId}}"
+              ]
+            },
+            "description": "Soft delete an experience (sets isActive to false).\n\n**Test Cases:**\n- ADMIN-027 to ADMIN-030\n\n**Notes:**\n- Experience is not permanently deleted\n- Can be reactivated by updating isActive to true\n\n**Requires:** Admin token authentication",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/experiences/{{experienceId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "experiences",
+                    "{{experienceId}}"
+                  ]
+                },
+                "description": "Soft delete an experience (sets isActive to false).\n\n**Test Cases:**\n- ADMIN-027 to ADMIN-030\n\n**Notes:**\n- Experience is not permanently deleted\n- Can be reactivated by updating isActive to true\n\n**Requires:** Admin token authentication",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"isActive\": false,\n  \"message\": \"Experience deactivated successfully\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Experience is deactivated\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.isActive).to.equal(false);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reactivate Experience (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/experiences/{{experienceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "experiences",
+                "{{experienceId}}"
+              ]
+            },
+            "description": "Reactivate a soft-deleted experience.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Experience is reactivated\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.isActive).to.equal(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. Webhooks",
+      "description": "Webhook endpoints for external integrations",
+      "item": [
+        {
+          "name": "Booking Webhook - Body Reference",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/webhooks/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "webhooks",
+                "booking"
+              ]
+            },
+            "description": "Webhook endpoint for booking status updates.\n\n**Test Cases:**\n- WH-001 to WH-024\n\n**Reference Fields (any one):**\n- booking_ref\n- reference\n- externalRef\n- X-Booking-Ref header\n\n**Status Mappings:**\n- confirmed, success, completed → CONFIRMED\n- cancelled, failed, canceled → CANCELLED\n\n**Notes:**\n- Always returns 200 OK\n- Logs all webhook calls\n- Sets confirmedAt on confirmation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"booking_ref\": \"{{bookingRef}}\",\n  \"status\": \"confirmed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Success - Confirmed",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/webhooks/booking",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "webhooks",
+                    "booking"
+                  ]
+                },
+                "description": "Webhook endpoint for booking status updates.\n\n**Test Cases:**\n- WH-001 to WH-024\n\n**Reference Fields (any one):**\n- booking_ref\n- reference\n- externalRef\n- X-Booking-Ref header\n\n**Status Mappings:**\n- confirmed, success, completed → CONFIRMED\n- cancelled, failed, canceled → CANCELLED\n\n**Notes:**\n- Always returns 200 OK\n- Logs all webhook calls\n- Sets confirmedAt on confirmation",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"booking_ref\": \"{{bookingRef}}\",\n  \"status\": \"confirmed\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Webhook processed\"\n}"
+            },
+            {
+              "name": "Success - Invalid Ref (Still 200)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/webhooks/booking",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "webhooks",
+                    "booking"
+                  ]
+                },
+                "description": "Webhook endpoint for booking status updates.\n\n**Test Cases:**\n- WH-001 to WH-024\n\n**Reference Fields (any one):**\n- booking_ref\n- reference\n- externalRef\n- X-Booking-Ref header\n\n**Status Mappings:**\n- confirmed, success, completed → CONFIRMED\n- cancelled, failed, canceled → CANCELLED\n\n**Notes:**\n- Always returns 200 OK\n- Logs all webhook calls\n- Sets confirmedAt on confirmation",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"booking_ref\": \"{{bookingRef}}\",\n  \"status\": \"confirmed\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Webhook received\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is always 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is OK\", function () {",
+                  "    // Webhooks should always return 200 to acknowledge receipt",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Booking Webhook - Header Reference",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Booking-Ref",
+                "value": "{{bookingRef}}"
+              },
+              {
+                "key": "X-Provider",
+                "value": "partner_system"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/webhooks/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "webhooks",
+                "booking"
+              ]
+            },
+            "description": "Webhook using X-Booking-Ref header instead of body field.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Booking Webhook - Cancelled",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/webhooks/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "webhooks",
+                "booking"
+              ]
+            },
+            "description": "Webhook to cancel a booking.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"booking_ref\": \"{{bookingRef}}\",\n  \"status\": \"cancelled\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Booking Webhook - Success Status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/webhooks/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "webhooks",
+                "booking"
+              ]
+            },
+            "description": "Webhook using 'success' status (maps to CONFIRMED).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"{{bookingRef}}\",\n  \"status\": \"success\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Booking Webhook - With Provider",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Provider",
+                "value": "partner_system"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/webhooks/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "webhooks",
+                "booking"
+              ]
+            },
+            "description": "Webhook including provider information.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"externalRef\": \"{{bookingRef}}\",\n  \"status\": \"completed\",\n  \"provider\": \"partner_system\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Booking Status Update Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/webhooks/booking-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "webhooks",
+                "booking-status"
+              ]
+            },
+            "description": "Alternative webhook endpoint for booking status updates.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"booking_ref\": \"{{bookingRef}}\",\n  \"status\": \"confirmed\",\n  \"timestamp\": \"2024-12-19T10:00:00Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "8. Health Check",
+      "description": "Health check and monitoring endpoints",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            },
+            "description": "Basic health check endpoint.\n\n**Test Cases:**\n- HEALTH-001 to HEALTH-005\n\n**Notes:**\n- No authentication required\n- Returns status, timestamp, and uptime",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/health",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "health"
+                  ]
+                },
+                "description": "Basic health check endpoint.\n\n**Test Cases:**\n- HEALTH-001 to HEALTH-005\n\n**Notes:**\n- No authentication required\n- Returns status, timestamp, and uptime",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"ok\",\n  \"timestamp\": \"2024-12-19T10:00:00.000Z\",\n  \"uptime\": 86400,\n  \"version\": \"1.0.0\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has status ok\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"status\");",
+                  "    pm.expect(jsonData.status).to.equal(\"ok\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response has timestamp\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"timestamp\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response has uptime\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"uptime\");",
+                  "    pm.expect(jsonData.uptime).to.be.a(\"number\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Root Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Root-level health check endpoint.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
